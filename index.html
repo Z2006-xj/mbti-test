@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI性格测试 | 专业完整版</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f7f9fc;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .desc {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        .q-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .option {
+            cursor: pointer;
+            padding: 6px 4px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .result {
+            margin-top: 30px;
+            padding: 25px;
+            background: #e8f4fd;
+            border-radius: 10px;
+            display: none;
+        }
+        .result h2 {
+            color: #2980b9;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .type {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+        .detail {
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>MBTI 性格类型测试</h1>
+        <p class="desc">30道标准题 | 测出你的真实性格类型</p>
+
+        <form id="mbtiForm">
+            <!-- 精力来源 E/I 1-7题 -->
+            <div class="question">
+                <div class="q-title">1. 你更倾向于？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q1" value="E" required> 和人群相处时更有活力</label>
+                    <label class="option"><input type="radio" name="q1" value="I"> 独处时更有活力</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">2. 社交后你通常会？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q2" value="E"> 兴奋且想继续交流</label>
+                    <label class="option"><input type="radio" name="q2" value="I"> 疲惫需要安静恢复</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">3. 你更喜欢？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q3" value="E"> 边说边思考</label>
+                    <label class="option"><input type="radio" name="q3" value="I"> 先思考再表达</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">4. 认识新朋友对你来说？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q4" value="E"> 轻松且愉快</label>
+                    <label class="option"><input type="radio" name="q4" value="I"> 消耗精力</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">5. 你更擅长？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q5" value="E"> 广泛交友</label>
+                    <label class="option"><input type="radio" name="q5" value="I"> 深度交往少数朋友</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">6. 遇到问题时你会？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q6" value="E"> 找人讨论解决</label>
+                    <label class="option"><input type="radio" name="q6" value="I"> 自己独立思考</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">7. 你被评价为？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q7" value="E"> 外向、开朗</label>
+                    <label class="option"><input type="radio" name="q7" value="I"> 内向、沉稳</label>
+                </div>
+            </div>
+
+            <!-- 认知方式 S/N 8-15题 -->
+            <div class="question">
+                <div class="q-title">8. 你更关注？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q8" value="S"> 现实、具体的事实</label>
+                    <label class="option"><input type="radio" name="q8" value="N"> 未来、抽象的可能</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">9. 学习新事物时你更相信？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q9" value="S"> 实际经验</label>
+                    <label class="option"><input type="radio" name="q9" value="N"> 直觉灵感</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">10. 你更喜欢描述方式是？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q10" value="S"> 明确、细节</label>
+                    <label class="option"><input type="radio" name="q10" value="N"> 笼统、想象</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">11. 你更擅长？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q11" value="S"> 处理实际问题</label>
+                    <label class="option"><input type="radio" name="q11" value="N"> 构思创意想法</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">12. 看说明书你会？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q12" value="S"> 逐行阅读细节</label>
+                    <label class="option"><input type="radio" name="q12" value="N"> 快速浏览抓重点</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">13. 你更相信？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q13" value="S"> 眼见为实</label>
+                    <label class="option"><input type="radio" name="q13" value="N"> 第六感</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">14. 工作风格更偏向？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q14" value="S"> 脚踏实地</label>
+                    <label class="option"><input type="radio" name="q14" value="N"> 天马行空</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">15. 你更喜欢？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q15" value="S"> 已知确定的事</label>
+                    <label class="option"><input type="radio" name="q15" value="N"> 未知新奇的事</label>
+                </div>
+            </div>
+
+            <!-- 决策方式 T/F 16-23题 -->
+            <div class="question">
+                <div class="q-title">16. 做决定时你更看重？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q16" value="T"> 逻辑与公平</label>
+                    <label class="option"><input type="radio" name="q16" value="F"> 感受与和谐</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">17. 别人批评你时你更在意？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q17" value="T"> 是否正确</label>
+                    <label class="option"><input type="radio" name="q17" value="F"> 是否伤人</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">18. 你更欣赏？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q18" value="T"> 理性正直</label>
+                    <label class="option"><input type="radio" name="q18" value="F"> 温暖体贴</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">19. 处理冲突你会？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q19" value="T"> 就事论事</label>
+                    <label class="option"><input type="radio" name="q19" value="F"> 照顾情绪</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">20. 你认为更重要的是？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q20" value="T"> 真理</label>
+                    <label class="option"><input type="radio" name="q20" value="F"> 人情</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">21. 你更容易？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q21" value="T"> 客观冷静</label>
+                    <label class="option"><input type="radio" name="q21" value="F"> 共情心软</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">22. 给建议时你会？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q22" value="T"> 直接坦率</label>
+                    <label class="option"><input type="radio" name="q22" value="F"> 委婉温和</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">23. 你更像？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q23" value="T"> 讲道理的人</label>
+                    <label class="option"><input type="radio" name="q23" value="F"> 重感情的人</label>
+                </div>
+            </div>
+
+            <!-- 生活态度 J/P 24-30题 -->
+            <div class="question">
+                <div class="q-title">24. 你的生活更倾向于？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q24" value="J"> 有计划、有条理</label>
+                    <label class="option"><input type="radio" name="q24" value="P"> 随性、灵活</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">25. 截止日期对你来说？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q25" value="J"> 督促我提前完成</label>
+                    <label class="option"><input type="radio" name="q25" value="P"> 带来压力，习惯临时完成</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">26. 你更喜欢？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q26" value="J"> 事情提前安排好</label>
+                    <label class="option"><input type="radio" name="q26" value="P"> 随时随机应变</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">27. 环境混乱会让你？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q27" value="J"> 不舒服，想整理</label>
+                    <label class="option"><input type="radio" name="q27" value="P"> 无所谓，很自在</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">28. 做选择时你？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q28" value="J"> 快速决定</label>
+                    <label class="option"><input type="radio" name="q28" value="P"> 犹豫观望</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">29. 你更被评价为？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q29" value="J"> 果断、自律</label>
+                    <label class="option"><input type="radio" name="q29" value="P"> 随性、适应力强</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="q-title">30. 旅行前你会？</div>
+                <div class="options">
+                    <label class="option"><input type="radio" name="q30" value="J"> 做好详细攻略</label>
+                    <label class="option"><input type="radio" name="q30" value="P"> 走到哪算哪</label>
+                </div>
+            </div>
+
+            <button type="submit">查看我的MBTI性格结果</button>
+        </form>
+
+        <div class="result" id="result">
+            <h2>你的MBTI测试结果</h2>
+            <div class="type" id="type"></div>
+            <div class="detail" id="detail"></div>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('mbtiForm');
+        const resultDiv = document.getElementById('result');
+        const typeDiv = document.getElementById('type');
+        const detailDiv = document.getElementById('detail');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 计分
+            let E=0, I=0, S=0, N=0, T=0, F=0, J=0, P=0;
+            const formData = new FormData(form);
+            
+            for(let [name, value] of formData) {
+                if(value === 'E') E++;
+                if(value === 'I') I++;
+                if(value === 'S') S++;
+                if(value === 'N') N++;
+                if(value === 'T') T++;
+                if(value === 'F') F++;
+                if(value === 'J') J++;
+                if(value === 'P') P++;
+            }
+
+            // 生成类型
+            const ei = E >= I ? 'E' : 'I';
+            const sn = S >= N ? 'S' : 'N';
+            const tf = T >= F ? 'T' : 'F';
+            const jp = J >= P ? 'J' : 'P';
+            const type = ei + sn + tf + jp;
+
+            // 解读
+            const interpretations = {
+                'ISTJ': '检查员型｜踏实、负责、务实，重视规则与秩序，是可靠的执行者。',
+                'ISFJ': '守护者型｜温暖、细心、有耐心，默默照顾他人，重视承诺。',
+                'INFJ': '咨询师型｜温柔而坚定，富有洞察力，追求理想与意义。',
+                'INTJ': '战略家型｜独立、理性、高瞻远瞩，擅长规划与创新。',
+                'ISTP': '巧匠型｜冷静、灵活、动手能力强，喜欢解决实际问题。',
+                'ISFP': '艺术家型｜温和、敏感、热爱美，活在当下，追求内心舒适。',
+                'INFP': '调停者型｜理想主义、温柔、共情力强，追求内心真实。',
+                'INTP': '学者型｜好奇、思辨、热爱思考，喜欢探索逻辑与原理。',
+                'ESTP': '企业家型｜活力、直率、擅长应变，享受当下的体验。',
+                'ESFP': '表演者型｜热情、开朗、社交力强，是人群中的开心果。',
+                'ENFP': '追梦人型｜热情、创意、充满灵感，喜欢探索新可能。',
+                'ENTP': '辩论家型｜机智、好奇、口才好，喜欢挑战与创新。',
+                'ESTJ': '管理者型｜果断、务实、组织力强，擅长带领团队完成目标。',
+                'ESFJ': '东道主型｜热心、社交、照顾他人，重视和谐与合作。',
+                'ENFJ': '教育家型｜热情、有魅力、善于鼓舞他人，天生的领导者。',
+                'ENTJ': '指挥官型｜果断、强势、战略思维强，天生的决策者。'
+            };
+
+            typeDiv.textContent = type;
+            detailDiv.textContent = interpretations[type] || '你的性格独一无二，拥有专属的优势与魅力！';
+            resultDiv.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
